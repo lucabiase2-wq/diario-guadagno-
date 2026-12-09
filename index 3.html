@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="it" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0d10" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Diario Coach" />
+  <title>Diario di Guadagno & Coach Strategico</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2312161c'/%3E%3Cpath d='M22 65 L42 45 L56 56 L78 30' stroke='%2322c55e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin="round'/%3E%3Ccircle cx='78' cy='30' r='7' fill='%23a855f7'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2312161c'/%3E%3Cpath d='M22 65 L42 45 L56 56 L78 30' stroke='%2322c55e' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin="round'/%3E%3Ccircle cx='78' cy='30' r='7' fill='%23a855f7'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --card: #12161c;
+      --card-2: #171c24;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f5f8;
+      --muted: #8f98a8;
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --purple: #a855f7;
+      --purple-soft: rgba(168, 85, 247, 0.15);
+      --blue: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 18px 14px 56px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #151b24 0%, var(--bg) 58%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .app {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(168, 85, 247, 0.22));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .icon-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .icon-btn:hover {
+      background: var(--card-2);
+    }
+
+    .icon-btn.accent {
+      background: var(--purple-soft);
+      border-color: rgba(168, 85, 247, 0.4);
+      color: #e9d5ff;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+    }
+
+    .label-micro {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .balance-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .balance-big {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    .balance-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      border: none;
+      color: #06140b;
+      font-weight: 700;
+    }
+
+    .btn-purple {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(99, 102, 241, 0.22));
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      color: #f3e8ff;
+      font-weight: 700;
+    }
+
+    .btn-win {
+      background: var(--green-soft);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #4ade80;
+      font-weight: 700;
+    }
+
+    .btn-lose {
+      background: var(--red-soft);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #f87171;
+      font-weight: 700;
+    }
+
+    .goal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .goal-target {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .goal-pct {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      height: 11px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #16a34a, #4ade80);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .goal-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .coach-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .coach-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .mode-pills {
+      display: flex;
+      background: var(--bg);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-pill {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .mode-pill.active {
+      background: var(--purple-soft);
+      color: #e9d5ff;
+    }
+
+    .coach-box {
+      background: var(--card-2);
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      border-radius: 14px;
+      padding: 13px;
+      margin-top: 10px;
+    }
+
+    .rec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .rec-cell {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 10px;
+    }
+
+    .rec-cell-label {
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .rec-cell-val {
+      font-size: 16px;
+      font-weight: 800;
+      margin-top: 3px;
+    }
+
+    .coach-msg {
+      font-size: 13px;
+      line-height: 1.45;
+      color: #e5e7eb;
+      margin: 8px 0 11px;
+    }
+
+    .accel-panel {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .accel-card {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.14), rgba(34, 197, 94, 0.08));
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 14px;
+      padding: 13px;
+      margin-top: 8px;
+    }
+
+    .accel-line {
+      font-size: 14px;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+
+    .accel-reason {
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .whatif-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .whatif-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--purple);
+      cursor: pointer;
+    }
+
+    .discipline-banner {
+      border-radius: 13px;
+      padding: 11px 13px;
+      font-size: 12px;
+      line-height: 1.4;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .discipline-banner.warn {
+      display: block;
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fcd34d;
+    }
+
+    .discipline-banner.good {
+      display: block;
+      background: var(--green-soft);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+    }
+
+    .chart-wrap {
+      position: relative;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+    }
+
+    svg.chart {
+      width: 100%;
+      height: 170px;
+      display: block;
+      overflow: visible;
+    }
+
+    .chart-tooltip {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 9px;
+    }
+
+    .input, select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 10px 11px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .input:focus, select:focus {
+      border-color: rgba(34, 197, 94, 0.5);
+    }
+
+    .form-row-full {
+      margin-bottom: 10px;
+    }
+
+    .active-bet-card {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .active-bet-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--muted);
+      margin-left: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 9px 6px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    td.num, th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pos { color: #4ade80; font-weight: 700; }
+    .neg { color: #f87171; font-weight: 700; }
+
+    .summary-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .summary-box strong {
+      color: var(--text);
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 18px 8px;
+    }
+
+    .del-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 13px;
+      padding: 2px 6px;
+    }
+
+    .del-btn:hover {
+      color: var(--red);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-badge">🧭</div>
+        <div>
+          <div class="brand-title">Diario & Coach</div>
+          <div class="brand-sub">Consigli integrati · Salvataggio locale</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn accent" onclick="openAccelTips()">Consigli Accelera</button>
+        <button class="icon-btn" onclick="exportJSON()">Backup</button>
+        <button class="icon-btn" onclick="document.getElementById('importFile').click()">Ripristina</button>
+        <button class="icon-btn" onclick="resetAll()">Reset</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)" />
+      </div>
+    </div>
+
+    <div id="disciplineBanner" class="discipline-banner"></div>
+
+    <!-- SALDO REALE -->
+    <div class="card">
+      <div class="label-micro">Saldo reale sul conto</div>
+      <div class="balance-row">
+        <div>
+          <div id="balanceDisplay" class="balance-big">0,00 €</div>
+          <div id="balanceSub" class="balance-sub">In gioco: 0,00 € · Disponibile: 0,00 €</div>
+        </div>
+        <div class="btn-group">
+          <button class="btn" onclick="cashMovement('deposit')">+ Deposito</button>
+          <button class="btn" onclick="cashMovement('withdraw')">- Prelievo</button>
+          <button class="btn" onclick="editBalance()">Modifica</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- OBIETTIVO MENSILE -->
+    <div class="card">
+      <div class="goal-top">
+        <div>
+          <div class="label-micro" style="margin-bottom:2px;">Obiettivo mensile</div>
+          <div id="goalDisplay" class="goal-target">100,00 €</div>
+        </div>
+        <div style="text-align:right;">
+          <div id="goalPct" class="goal-pct">0,0%</div>
+          <button class="btn" style="padding:4px 9px;font-size:11px;margin-top:4px;" onclick="editGoal()">Cambia obiettivo</button>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+      <div class="goal-meta">
+        <span id="netProfitLabel">Profitto netto: +0,00 €</span>
+        <span id="remainingLabel">Mancano: 100,00 €</span>
+      </div>
+    </div>
+
+    <!-- BUSSOLA STRATEGICA / CONSIGLI ACCELERA -->
+    <div class="card">
+      <div class="coach-header">
+        <div class="coach-title">
+          <span>🎯 Bussola Strategica</span>
+        </div>
+        <div class="mode-pills">
+          <button id="mode-brake" class="mode-pill" onclick="setCoachMode('brake')">Freno</button>
+          <button id="mode-auto" class="mode-pill active" onclick="setCoachMode('auto')">Auto Coach</button>
+          <button id="mode-boost" class="mode-pill" onclick="setCoachMode('boost')">Accelera</button>
+        </div>
+      </div>
+
+      <div class="btn-group" style="margin-bottom:8px;">
+        <button class="btn btn-purple" style="flex:1;" onclick="generateAdvice()">
+          ✨ Calcola Step Rapido
+        </button>
+        <button class="btn btn-primary" style="flex:1;" onclick="openAccelTips()">
+          ⚡ Consigli Accelera
+        </button>
+      </div>
+
+      <div id="coachBox" class="coach-box" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span id="coachProfileBadge" style="font-size:11px;font-weight:700;color:#d8b4fe;text-transform:uppercase;"></span>
+          <span id="coachEta" style="font-size:11px;color:var(--muted);"></span>
+        </div>
+
+        <div class="rec-grid">
+          <div class="rec-cell">
+            <div class="rec-cell-label">Puntata cons.</div>
+            <div id="recStake" class="rec-cell-val" style="color:#4ade80;">—</div>
+          </div>
+          <div class="rec-cell">
+            <div class="rec-cell-label">Quota cons.</div>
+            <div id="recOdds" class="rec-cell-val" style="color:#38bdf8;">—</div>
+          </div>
+          <div class="rec-cell">
+            <div class="rec-cell-label">Profitto pot.</div>
+            <div id="recProfit" class="rec-cell-val">—</div>
+          </div>
+        </div>
+
+        <div id="coachMessage" class="coach-msg"></div>
+
+        <button class="btn btn-primary" style="width:100%;" onclick="applyAdviceToForm()">
+          ↓ Applica puntata e quota al modulo
+        </button>
+
+        <div class="whatif-box">
+          <div class="whatif-top">
+            <span>Simulatore "What-If" (se vinci i prossimi <strong id="whatIfStepsLabel">2</strong> step consigliati)</span>
+            <strong id="whatIfResult" style="color:#4ade80;">—</strong>
+          </div>
+          <input id="whatIfRange" type="range" min="1" max="5" value="2" oninput="updateWhatIf()" />
+        </div>
+      </div>
+
+      <!-- SEZIONE CONSIGLI ACCELERA DIRETTI IN APP -->
+      <div id="accelPanel" class="accel-panel" style="display:block;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div class="label-micro" style="color:#e9d5ff;margin-bottom:0;">Consigli Accelera</div>
+          <button class="btn" style="padding:4px 9px;font-size:11px;" onclick="cycleAccelPick()">Cambia partita</button>
+        </div>
+
+        <div class="accel-card">
+          <div id="accelPickHeadline" class="accel-line"></div>
+          <div id="accelPickReason" class="accel-reason"></div>
+          <button class="btn btn-primary" style="width:100%;" onclick="applyAccelPick()">
+            ↓ Carica partita e quota nel modulo
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRAFICO CURVA DI PROFITTO -->
+    <div class="card">
+      <div class="label-micro">Curva profitto netto cumulativo</div>
+      <div class="chart-wrap">
+        <svg id="profitChart" class="chart" viewBox="0 0 480 170"></svg>
+        <div id="chartTooltip" class="chart-tooltip">Tocca o passa su un punto per vedere il dettaglio dello step.</div>
+      </div>
+    </div>
+
+    <!-- GIOCATE IN CORSO -->
+    <div class="card" id="openBetsCard" style="display:none;">
+      <div class="label-micro">Giocate in corso</div>
+      <div id="openBetsList"></div>
+    </div>
+
+    <!-- NUOVA GIOCATA -->
+    <div class="card">
+      <div class="label-micro">Registra giocata</div>
+      <div class="form-grid">
+        <input id="stakeInput" class="input" type="number" step="0.01" min="0" placeholder="Puntata (€) es. 15" />
+        <input id="oddsInput" class="input" type="number" step="0.01" min="1.01" placeholder="Quota es. 1.85" />
+      </div>
+      <div class="form-grid">
+        <select id="tagInput">
+          <option value="Singola">Singola</option>
+          <option value="Raddoppio">Raddoppio</option>
+          <option value="Multipla">Multipla</option>
+          <option value="Live">Live</option>
+        </select>
+        <select id="statusInput">
+          <option value="open">In corso (scala saldo)</option>
+          <option value="win">Chiusa: Vinta subito</option>
+          <option value="loss">Chiusa: Persa subito</option>
+        </select>
+      </div>
+      <div class="form-row-full">
+        <input id="noteInput" class="input" type="text" placeholder="Nota opzionale (es. Juve - Parma, 2...)" />
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="addBet()">+ Aggiungi giocata</button>
+    </div>
+
+    <!-- STORICO -->
+    <div class="card">
+      <div class="label-micro">Storico giocate chiuse</div>
+      <div id="historyContainer"></div>
+    </div>
+
+    <!-- RIEPILOGO DISTINTO -->
+    <div class="summary-box" id="summaryBox"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "diario_coach_skeleton_v1";
+
+    const ACCEL_PICKS = [
+      {
+        match: "Juve - Parma",
+        play: "Vittoria 2 (Parma)",
+        odds: 2.35,
+        reason: "Spinta Accelera: quota sopra 2.30 per muovere con più decisione il profitto verso l'obiettivo quando vuoi alzare il ritmo."
+      },
+      {
+        match: "Borussia Dortmund - Inter",
+        play: "Gol + Over 2.5",
+        odds: 2.10,
+        reason: "Spinta Accelera: gara aperta tra due squadre con potenziale offensivo elevato, utile per cercare un margine più rapido."
+      },
+      {
+        match: "Real Betis - Como",
+        play: "Over 2.5 gol",
+        odds: 1.95,
+        reason: "Spinta Accelera: ritmo vivace e propensione alle ripartenze per puntare a un ritorno interessante senza multiple lunghe."
+      }
+    ];
+
+    const defaultState = () => ({
+      balance: 0,
+      goal: 100,
+      coachMode: "auto",
+      accelIndex: 0,
+      openBets: [],
+      closedBets: [],
+      cashMovements: [],
+      lastAdvice: null
+    });
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        return { ...defaultState(), ...JSON.parse(raw) };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function fmt(num) {
+      const n = Number(num) || 0;
+      return n.toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+    }
+
+    function fmtSigned(num) {
+      const n = Number(num) || 0;
+      const sign = n > 0 ? "+" : "";
+      return sign + fmt(n);
+    }
+
+    function getNetProfit() {
+      return state.closedBets.reduce((sum, b) => sum + (Number(b.profit) || 0), 0);
+    }
+
+    function getOpenExposure() {
+      return state.openBets.reduce((sum, b) => sum + (Number(b.stake) || 0), 0);
+    }
+
+    function getStreak() {
+      if (!state.closedBets.length) return { type: "none", count: 0 };
+      let count = 0;
+      const lastWin = state.closedBets[state.closedBets.length - 1].profit >= 0;
+      for (let i = state.closedBets.length - 1; i >= 0; i--) {
+        const isWin = state.closedBets[i].profit >= 0;
+        if (isWin === lastWin) count++;
+        else break;
+      }
+      return { type: lastWin ? "win" : "loss", count };
+    }
+
+    function getCurrentAccelPick() {
+      const idx = Math.abs(Number(state.accelIndex) || 0) % ACCEL_PICKS.length;
+      return ACCEL_PICKS[idx];
+    }
+
+    function openAccelTips() {
+      state.coachMode = "boost";
+      saveState();
+      render();
+      const panel = document.getElementById("accelPanel");
+      panel.style.display = "block";
+      panel.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function cycleAccelPick() {
+      state.accelIndex = ((Number(state.accelIndex) || 0) + 1) % ACCEL_PICKS.length;
+      saveState();
+      renderAccelTips();
+    }
+
+    function applyAccelPick() {
+      const pick = getCurrentAccelPick();
+      const available = Math.max(0, state.balance);
+      const baseCapital = available > 0 ? available : Math.max(20, state.goal * 0.2);
+      const stake = Number((available > 0 ? Math.min(baseCapital * 0.2, available) : baseCapital * 0.2).toFixed(2));
+      document.getElementById("stakeInput").value = stake;
+      document.getElementById("oddsInput").value = pick.odds.toFixed(2);
+      document.getElementById("noteInput").value = `${pick.match} - ${pick.play}`;
+      document.getElementById("stakeInput").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function renderAccelTips() {
+      const pick = getCurrentAccelPick();
+      document.getElementById("accelPickHeadline").textContent =
+        `${pick.match}: giocata consigliata è ${pick.play} (quota ${pick.odds.toFixed(2)})`;
+      document.getElementById("accelPickReason").textContent = pick.reason;
+    }
+
+    function setCoachMode(mode) {
+      state.coachMode = mode;
+      saveState();
+      render();
+      if (state.lastAdvice) generateAdvice();
+    }
+
+    function generateAdvice() {
+      const net = getNetProfit();
+      const remaining = Math.max(0, state.goal - net);
+      const streak = getStreak();
+      const available = Math.max(0, state.balance);
+      const baseCapital = available > 0 ? available : Math.max(20, state.goal * 0.25);
+
+      let profile = "Equilibrata";
+      let stakeFactor = 0.14;
+      let odds = 1.85;
+      let reason = "";
+
+      if (state.coachMode === "brake" || (state.coachMode === "auto" && streak.type === "loss" && streak.count >= 2)) {
+        profile = "Freno / Protezione";
+        stakeFactor = 0.08;
+        odds = 1.65;
+        reason = "Hai appena incassato una serie negativa: riduciamo l'esposizione e privilegiamo quote più contenute per ritrovare ritmo senza forzare.";
+      } else if (state.coachMode === "boost" || (state.coachMode === "auto" && streak.type === "win" && streak.count >= 2)) {
+        profile = "Accelerazione Controllata";
+        stakeFactor = 0.20;
+        odds = 2.05;
+        reason = "Sei in striscia positiva: alziamo leggermente il ritmo per avvicinare l'obiettivo mantenendo una quota gestibile.";
+      } else {
+        profile = "Progressione Costante";
+        stakeFactor = 0.14;
+        odds = 1.85;
+        reason = "Assetto bilanciato per costruire profitto netto in modo regolare verso il traguardo.";
+      }
+
+      if (remaining > 0 && remaining < baseCapital * stakeFactor * (odds - 1)) {
+        const neededStake = remaining / Math.max(0.1, odds - 1);
+        stakeFactor = Math.min(stakeFactor, neededStake / baseCapital);
+        reason += " Puntata calibrata per non superare l'obiettivo residuo.";
+      }
+
+      const rawStake = Math.max(1, baseCapital * stakeFactor);
+      const stake = Number((available > 0 ? Math.min(rawStake, available) : rawStake).toFixed(2));
+      const potentialProfit = Number((stake * (odds - 1)).toFixed(2));
+      const estSteps = potentialProfit > 0 ? Math.max(1, Math.ceil(remaining / potentialProfit)) : "—";
+
+      state.lastAdvice = { profile, stake, odds, potentialProfit, reason, estSteps };
+      saveState();
+
+      document.getElementById("coachBox").style.display = "block";
+      document.getElementById("coachProfileBadge").textContent = profile;
+      document.getElementById("coachEta").textContent =
+        remaining <= 0 ? "Obiettivo raggiunto!" : `Stima: ~${estSteps} step vinti`;
+      document.getElementById("recStake").textContent = fmt(stake);
+      document.getElementById("recOdds").textContent = odds.toFixed(2);
+      document.getElementById("recProfit").textContent = "+" + fmt(potentialProfit);
+      document.getElementById("coachMessage").textContent = reason;
+      updateWhatIf();
+    }
+
+    function updateWhatIf() {
+      const box = document.getElementById("coachBox");
+      if (box.style.display === "none" || !state.lastAdvice) return;
+      const steps = Number(document.getElementById("whatIfRange").value) || 1;
+      document.getElementById("whatIfStepsLabel").textContent = steps;
+      const projectedNet = getNetProfit() + state.lastAdvice.potentialProfit * steps;
+      const pct = state.goal > 0 ? ((projectedNet / state.goal) * 100).toFixed(1) : "0.0";
+      document.getElementById("whatIfResult").textContent = `${fmtSigned(projectedNet)} (${pct}% obiettivo)`;
+    }
+
+    function applyAdviceToForm() {
+      if (!state.lastAdvice) return;
+      document.getElementById("stakeInput").value = state.lastAdvice.stake;
+      document.getElementById("oddsInput").value = state.lastAdvice.odds;
+      document.getElementById("stakeInput").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function addBet() {
+      const stake = parseFloat(document.getElementById("stakeInput").value);
+      const odds = parseFloat(document.getElementById("oddsInput").value);
+      const tag = document.getElementById("tagInput").value;
+      const status = document.getElementById("statusInput").value;
+      const note = document.getElementById("noteInput").value.trim();
+
+      if (isNaN(stake) || stake <= 0) {
+        alert("Inserisci una puntata valida maggiore di 0.");
+        return;
+      }
+      if (status !== "loss" && (isNaN(odds) || odds <= 1)) {
+        alert("Inserisci una quota maggiore di 1.00.");
+        return;
+      }
+
+      const stepNumber = state.closedBets.length + state.openBets.length + 1;
+
+      if (status === "open") {
+        state.balance = Number((state.balance - stake).toFixed(2));
+        state.openBets.push({
+          id: Date.now(),
+          step: stepNumber,
+          stake,
+          odds,
+          potentialReturn: Number((stake * odds).toFixed(2)),
+          potentialProfit: Number((stake * (odds - 1)).toFixed(2)),
+          tag,
+          note
+        });
+      } else if (status === "win") {
+        const profit = Number((stake * (odds - 1)).toFixed(2));
+        state.balance = Number((state.balance + profit).toFixed(2));
+        state.closedBets.push({
+          id: Date.now(),
+          step: state.closedBets.length + 1,
+          stake,
+          odds,
+          profit,
+          tag,
+          note
+        });
+      } else {
+        const loss = -Number(stake.toFixed(2));
+        state.balance = Number((state.balance + loss).toFixed(2));
+        state.closedBets.push({
+          id: Date.now(),
+          step: state.closedBets.length + 1,
+          stake,
+          odds: isNaN(odds) ? 0 : odds,
+          profit: loss,
+          tag,
+          note
+        });
+      }
+
+      document.getElementById("stakeInput").value = "";
+      document.getElementById("oddsInput").value = "";
+      document.getElementById("noteInput").value = "";
+      saveState();
+      render();
+    }
+
+    function settleOpenBet(id, won) {
+      const idx = state.openBets.findIndex((b) => b.id === id);
+      if (idx === -1) return;
+      const bet = state.openBets[idx];
+      state.openBets.splice(idx, 1);
+
+      let profit = 0;
+      if (won) {
+        const totalReturn = Number((bet.stake * bet.odds).toFixed(2));
+        profit = Number((totalReturn - bet.stake).toFixed(2));
+        state.balance = Number((state.balance + totalReturn).toFixed(2));
+      } else {
+        profit = -Number(bet.stake.toFixed(2));
+      }
+
+      state.closedBets.push({
+        id: bet.id,
+        step: state.closedBets.length + 1,
+        stake: bet.stake,
+        odds: bet.odds,
+        profit,
+        tag: bet.tag,
+        note: bet.note
+      });
+
+      saveState();
+      render();
+    }
+
+    function deleteClosedBet(id) {
+      const idx = state.closedBets.findIndex((b) => b.id === id);
+      if (idx === -1) return;
+      const removed = state.closedBets[idx];
+      state.balance = Number((state.balance - removed.profit).toFixed(2));
+      state.closedBets.splice(idx, 1);
+      state.closedBets.forEach((b, i) => (b.step = i + 1));
+      saveState();
+      render();
+    }
+
+    function cashMovement(type) {
+      const label = type === "deposit" ? "Deposito" : "Prelievo";
+      const val = prompt(`${label} (€):`);
+      if (val === null) return;
+      const amount = parseFloat(val.replace(",", "."));
+      if (isNaN(amount) || amount <= 0) return;
+
+      const delta = type === "deposit" ? amount : -amount;
+      state.balance = Number((state.balance + delta).toFixed(2));
+      state.cashMovements.push({ id: Date.now(), type, amount, delta });
+      saveState();
+      render();
+    }
+
+    function editBalance() {
+      const val = prompt("Nuovo saldo reale sul conto (€):", state.balance);
+      if (val === null) return;
+      const num = parseFloat(val.replace(",", "."));
+      if (isNaN(num)) return;
+      state.balance = Number(num.toFixed(2));
+      saveState();
+      render();
+    }
+
+    function editGoal() {
+      const val = prompt("Nuovo obiettivo mensile (€):", state.goal);
+      if (val === null) return;
+      const num = parseFloat(val.replace(",", "."));
+      if (isNaN(num) || num <= 0) return;
+      state.goal = Number(num.toFixed(2));
+      saveState();
+      render();
+    }
+
+    function resetAll() {
+      if (!confirm("Riportare tutto allo scheletro pulito (0,00 € e nessuna giocata)?")) return;
+      state = defaultState();
+      saveState();
+      document.getElementById("coachBox").style.display = "none";
+      render();
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "diario-coach-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          state = { ...defaultState(), ...parsed };
+          saveState();
+          render();
+        } catch {
+          alert("File JSON non valido.");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    }
+
+    function renderChart() {
+      const svg = document.getElementById("profitChart");
+      const tooltip = document.getElementById("chartTooltip");
+      const points = [{ label: "Start", val: 0 }];
+      let acc = 0;
+      state.closedBets.forEach((b) => {
+        acc = Number((acc + b.profit).toFixed(2));
+        points.push({ label: `Step ${b.step}`, val: acc });
+      });
+
+      const w = 480, h = 170, padX = 28, padY = 22;
+      const vals = points.map((p) => p.val);
+      const minV = Math.min(0, ...vals);
+      const maxV = Math.max(state.goal * 0.25, 10, ...vals);
+      const span = maxV - minV || 1;
+
+      const coords = points.map((p, i) => {
+        const x = points.length === 1
+          ? w / 2
+          : padX + (i / (points.length - 1)) * (w - padX * 2);
+        const y = h - padY - ((p.val - minV) / span) * (h - padY * 2);
+        return { ...p, x, y };
+      });
+
+      const zeroY = h - padY - ((0 - minV) / span) * (h - padY * 2);
+      const linePath = coords.map((c, i) => `${i === 0 ? "M" : "L"} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" ");
+      const areaPath = `${linePath} L ${coords[coords.length - 1].x.toFixed(1)} ${zeroY.toFixed(1)} L ${coords[0].x.toFixed(1)} ${zeroY.toFixed(1)} Z`;
+
+      let html = `
+        <defs>
+          <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#22c55e" stop-opacity="0.32"/>
+            <stop offset="100%" stop-color="#22c55e" stop-opacity="0.0"/>
+          </linearGradient>
+        </defs>
+        <line x1="${padX}" y1="${zeroY.toFixed(1)}" x2="${w - padX}" y2="${zeroY.toFixed(1)}" stroke="rgba(255,255,255,0.14)" stroke-dasharray="4 4" />
+      `;
+
+      if (coords.length > 1) {
+        html += `<path d="${areaPath}" fill="url(#areaGrad)" />`;
+        html += `<path d="${linePath}" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />`;
+      }
+
+      coords.forEach((c) => {
+        html += `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="5" fill="#22c55e" stroke="#0b0d10" stroke-width="2" style="cursor:pointer" data-label="${c.label}" data-val="${fmtSigned(c.val)}" />`;
+      });
+
+      svg.innerHTML = html;
+
+      svg.querySelectorAll("circle").forEach((dot) => {
+        const show = () => {
+          tooltip.innerHTML = `<strong>${dot.dataset.label}:</strong> ${dot.dataset.val}`;
+        };
+        dot.addEventListener("mouseenter", show);
+        dot.addEventListener("click", show);
+      });
+    }
+
+    function renderDiscipline() {
+      const banner = document.getElementById("disciplineBanner");
+      const net = getNetProfit();
+      const streak = getStreak();
+      banner.className = "discipline-banner";
+
+      if (streak.type === "loss" && streak.count >= 2) {
+        banner.classList.add("warn");
+        banner.textContent = `⚠️ Guardiano Disciplina: hai ${streak.count} stop consecutivi. Valuta una pausa o usa la modalità Freno.`;
+      } else if (net > 0 && state.goal > 0 && net >= state.goal * 0.5) {
+        banner.classList.add("good");
+        banner.textContent = `✅ Ottimo traguardo: hai già coperto oltre il 50% del tuo obiettivo mensile (${fmtSigned(net)}).`;
+      }
+    }
+
+    function render() {
+      ["brake", "auto", "boost"].forEach((m) => {
+        document.getElementById(`mode-${m}`).classList.toggle("active", state.coachMode === m);
+      });
+
+      const exposure = getOpenExposure();
+      const net = getNetProfit();
+      const remaining = Math.max(0, state.goal - net);
+      const pct = state.goal > 0 ? Math.max(0, (net / state.goal) * 100) : 0;
+
+      document.getElementById("balanceDisplay").textContent = fmt(state.balance);
+      document.getElementById("balanceSub").textContent =
+        `In gioco: ${fmt(exposure)} · Saldo potenziale in corso: ${fmt(state.balance + state.openBets.reduce((s, b) => s + b.potentialReturn, 0))}`;
+
+      document.getElementById("goalDisplay").textContent = fmt(state.goal);
+      document.getElementById("goalPct").textContent = pct.toFixed(1) + "%";
+      document.getElementById("progressFill").style.width = Math.min(100, pct) + "%";
+      document.getElementById("netProfitLabel").textContent = `Profitto netto: ${fmtSigned(net)}`;
+      document.getElementById("remainingLabel").textContent = `Mancano: ${fmt(remaining)}`;
+
+      const openCard = document.getElementById("openBetsCard");
+      const openList = document.getElementById("openBetsList");
+      if (state.openBets.length === 0) {
+        openCard.style.display = "none";
+      } else {
+        openCard.style.display = "block";
+        openList.innerHTML = state.openBets.map((b) => `
+          <div class="active-bet-card">
+            <div class="active-bet-top">
+              <div>
+                <strong>Step ${b.step}</strong>
+                <span class="tag-pill">${b.tag}</span>
+                ${b.note ? `<span class="tag-pill">${b.note}</span>` : ""}
+              </div>
+              <span style="font-size:12px;color:#fcd34d;font-weight:700;">Quota ${Number(b.odds).toFixed(2)}</span>
+            </div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:9px;">
+              Puntata: <strong>${fmt(b.stake)}</strong> · Vincita pot.: <strong>${fmt(b.potentialReturn)}</strong> (${fmtSigned(b.potentialProfit)})
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-win" style="flex:1;" onclick="settleOpenBet(${b.id}, true)">✓ Vinta</button>
+              <button class="btn btn-lose" style="flex:1;" onclick="settleOpenBet(${b.id}, false)">✕ Persa</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const histEl = document.getElementById("historyContainer");
+      if (state.closedBets.length === 0) {
+        histEl.innerHTML = `<div class="empty-state">Nessuna giocata chiusa ancora. Aggiungi il tuo primo step qui sopra.</div>`;
+      } else {
+        const rows = state.closedBets.map((b) => {
+          const cls = b.profit >= 0 ? "pos" : "neg";
+          return `
+            <tr>
+              <td><strong>#${b.step}</strong> <span class="tag-pill">${b.tag}</span></td>
+              <td class="num">${fmt(b.stake)}</td>
+              <td class="num">${b.odds ? Number(b.odds).toFixed(2) : "—"}</td>
+              <td class="num ${cls}">${fmtSigned(b.profit)}</td>
+              <td class="num"><button class="del-btn" onclick="deleteClosedBet(${b.id})">✕</button></td>
+            </tr>
+          `;
+        }).join("");
+
+        histEl.innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th class="num">Puntata</th>
+                <th class="num">Quota</th>
+                <th class="num">Profitto</th>
+                <th class="num"></th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows}
+              <tr>
+                <td colspan="3"><strong>Totale consolidato</strong></td>
+                <td class="num ${net >= 0 ? "pos" : "neg"}">${fmtSigned(net)}</td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        `;
+      }
+
+      document.getElementById("summaryBox").innerHTML = `
+        Tengo distinti i valori:<br/>
+        • <strong>Saldo effettivo sul conto:</strong> ${fmt(state.balance)}<br/>
+        • <strong>Profitto netto delle giocate chiuse:</strong> ${fmtSigned(net)}<br/>
+        • <strong>Esposizione aperta:</strong> ${fmt(exposure)}
+      `;
+
+      renderAccelTips();
+      renderChart();
+      renderDiscipline();
+      updateWhatIf();
+    }
+
+    render();
+  </script>
+</body>
+</html>
